@@ -301,6 +301,16 @@ header.fixed.top-0 {
   background: var(--nb-color-surface-overlay);
   box-shadow: var(--nb-shadow-5), 0 40px 120px -30px rgb(0 0 0 / 0.8);
 }
+/* close buttons stay above the popup's artwork, and readable on it (nb-modal close) */
+[data-testid="button-close-project-detail"], [data-testid="button-close-project-modal"] {
+  z-index: 5;
+  background: color-mix(in srgb, var(--ns-ink-2) 85%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border-color: var(--ns-line);
+  color: var(--nb-color-text-muted);
+}
+[data-testid="button-close-project-detail"]:hover, [data-testid="button-close-project-modal"]:hover { color: var(--ns-yellow-soft); }
 
 /* ---------- form fields (nb-input) ---------- */
 .input-glow {
