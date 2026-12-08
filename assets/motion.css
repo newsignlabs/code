@@ -5,11 +5,11 @@
    ========================================================================== */
 
 :root {
-  --nl-yellow: #ffe878;
-  --nl-orange: #ff964d;
-  --nl-blue: #62b7ff;
-  --nl-purple: #c68cff;
-  --nl-ink: #100d15;
+  --nl-yellow: var(--ns-yellow-soft);
+  --nl-orange: var(--ns-orange-soft);
+  --nl-blue: var(--ns-cyan-soft);
+  --nl-purple: var(--ns-violet-soft);
+  --nl-ink: var(--ns-ink);
   --nl-ease: cubic-bezier(.2, .75, .2, 1);
 }
 
@@ -23,8 +23,8 @@ html.lenis, html.lenis body { height: auto; }
 .nl-loader {
   position: fixed; inset: 0; z-index: 200;
   display: grid; place-items: center;
-  background: radial-gradient(circle at 50% 40%, #221b33 0, var(--nl-ink) 55%);
-  color: #f5f0e7;
+  background: radial-gradient(circle at 50% 40%, var(--ns-ink-2) 0, var(--nl-ink) 55%);
+  color: var(--ns-paper);
   /* the curtain slides up with transform (GPU), not clip-path, so it stays smooth on phones */
   transition: transform 1s cubic-bezier(.77, 0, .18, 1), visibility 0s linear 1s;
   /* failsafe: never block the page if the script does not run */
@@ -33,7 +33,7 @@ html.lenis, html.lenis body { height: auto; }
 .nl-loader.is-done { transform: translate3d(0, -100%, 0); visibility: hidden; }
 .nl-loader__inner { display: flex; flex-direction: column; align-items: center; gap: 22px; }
 .nl-loader__word {
-  font: 700 13px/1 var(--app-font-sans, "Manrope", system-ui, sans-serif);
+  font: 700 13px/1 var(--ns-font-body);
   letter-spacing: .32em; text-transform: uppercase;
 }
 .nl-loader__bar { width: 180px; height: 2px; background: #ffffff14; border-radius: 2px; overflow: hidden; }
@@ -43,7 +43,7 @@ html.lenis, html.lenis body { height: auto; }
   transform: scaleX(0); transform-origin: 0 50%;
   transition: transform .25s linear;
 }
-.nl-loader__count { font: 500 10px/1 var(--app-font-mono, "DM Mono", ui-monospace, monospace); letter-spacing: .2em; color: #8f879c; }
+.nl-loader__count { font: 500 10px/1 var(--ns-font-mono); letter-spacing: .2em; color: var(--nb-color-text-subtle); }
 .nl-loader__mark {
   position: relative;
   width: 92px; height: 92px;
@@ -52,7 +52,7 @@ html.lenis, html.lenis body { height: auto; }
 /* soft brand glow behind the mark: a static gradient, not a filter, so nothing repaints per frame */
 .nl-loader__mark::before {
   content: ""; position: absolute; inset: -40%; border-radius: 50%; pointer-events: none;
-  background: radial-gradient(circle, #62b7ff33 0, #c68cff22 40%, transparent 70%);
+  background: radial-gradient(circle, color-mix(in srgb, var(--ns-cyan-soft) 20%, transparent) 0, color-mix(in srgb, var(--ns-violet-soft) 13.3%, transparent) 40%, transparent 70%);
 }
 /* the logo as four HTML tiles (each a small inline SVG). Only transform and opacity animate,
    so the GPU runs it smoothly even while the page's scripts keep the main thread busy */
@@ -121,7 +121,7 @@ html.lenis, html.lenis body { height: auto; }
 .site-shell > footer,
 .site-shell > .nl-marquee { position: relative; z-index: 1; }
 /* let the 3D field glow through the darker work band */
-.webgl-on #work { background: linear-gradient(180deg, #0d0b12cc, #0d0b12ee 20%, #0d0b12ee 80%, #0d0b12cc); }
+.webgl-on #work { background: linear-gradient(180deg, color-mix(in srgb, var(--ns-ink) 80%, transparent), color-mix(in srgb, var(--ns-ink) 93.3%, transparent) 20%, color-mix(in srgb, var(--ns-ink) 93.3%, transparent) 80%, color-mix(in srgb, var(--ns-ink) 80%, transparent)); }
 /* the WebGL sculpture replaces the CSS orb */
 .webgl-on .hero-orb { opacity: 0 !important; }
 
@@ -187,7 +187,7 @@ html.nl-loading #top .reveal {
 .nl-tilt::after {
   content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 3;
   opacity: var(--glare);
-  background: radial-gradient(520px circle at var(--mx) var(--my), #ffffff1f, #ffe8780d 25%, transparent 55%);
+  background: radial-gradient(520px circle at var(--mx) var(--my), #ffffff1f, color-mix(in srgb, var(--ns-yellow-soft) 5.1%, transparent) 25%, transparent 55%);
   transition: opacity .4s ease;
   mix-blend-mode: screen;
 }
@@ -211,14 +211,14 @@ html.nl-loading #top .reveal {
 }
 .nl-cursor {
   width: 38px; height: 38px; margin: -19px 0 0 -19px;
-  border: 1px solid #ffe878aa;
+  border: 1px solid color-mix(in srgb, var(--ns-yellow-soft) 66.7%, transparent);
   mix-blend-mode: difference;
 }
 .nl-cursor-dot { width: 6px; height: 6px; margin: -3px 0 0 -3px; background: var(--nl-yellow); }
 .nl-cursor.is-visible, .nl-cursor-dot.is-visible { opacity: 1; }
 .nl-cursor.is-hover {
   width: 72px; height: 72px; margin: -36px 0 0 -36px;
-  background: #ffe878; border-color: transparent;
+  background: var(--ns-yellow-soft); border-color: transparent;
 }
 .nl-cursor.is-down { width: 26px; height: 26px; margin: -13px 0 0 -13px; }
 .nl-cursor-dot.is-hover { opacity: 0; }
@@ -239,7 +239,7 @@ html.nl-loading #top .reveal {
   transform: rotateX(18deg) rotateZ(-2.2deg) scale(1.04);
   transform-origin: 50% 50%;
   border-block: 1px solid #ffffff17;
-  background: linear-gradient(90deg, #ffe87812, #62b7ff12 50%, #c68cff12);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--ns-yellow-soft) 7.1%, transparent), color-mix(in srgb, var(--ns-cyan-soft) 7.1%, transparent) 50%, color-mix(in srgb, var(--ns-violet-soft) 7.1%, transparent));
   backdrop-filter: blur(6px);
 }
 .nl-marquee__track {
@@ -250,11 +250,11 @@ html.nl-loading #top .reveal {
 .nl-marquee__item {
   display: inline-flex; align-items: center; gap: 2.2rem;
   padding: 1.25rem 1.1rem;
-  font: 600 clamp(1.6rem, 3.6vw, 3.2rem)/1 var(--app-font-sans, "Manrope", system-ui, sans-serif);
+  font: 600 clamp(1.6rem, 3.6vw, 3.2rem)/1 var(--ns-font-body);
   letter-spacing: -.045em; white-space: nowrap;
-  color: #f7f3ea;
+  color: var(--ns-paper);
 }
-.nl-marquee__item:nth-child(even) { color: transparent; -webkit-text-stroke: 1px #f7f3ea66; }
+.nl-marquee__item:nth-child(even) { color: transparent; -webkit-text-stroke: 1px color-mix(in srgb, var(--ns-paper) 40%, transparent); }
 .nl-marquee__star {
   width: .55em; height: .55em; flex: none;
   background: conic-gradient(from 0deg, var(--nl-yellow), var(--nl-orange), var(--nl-blue), var(--nl-purple), var(--nl-yellow));
@@ -285,9 +285,9 @@ html.nl-loading #top .reveal {
 /* contact panel turns to smoked glass so the closing sculpture shows through */
 .webgl-on .contact-panel {
   background:
-    radial-gradient(circle at 10% 10%, #ffde682b, #0000 33%),
-    radial-gradient(circle at 88% 100%, #8059ff33, #0000 36%),
-    #191422b8;
+    radial-gradient(circle at 10% 10%, color-mix(in srgb, var(--ns-yellow-soft) 16.9%, transparent), #0000 33%),
+    radial-gradient(circle at 88% 100%, color-mix(in srgb, var(--ns-violet-soft) 20%, transparent), #0000 36%),
+    color-mix(in srgb, var(--ns-ink-2) 72.2%, transparent);
 }
 
 /* ---------- Section 03 lab (WebGL morphing scene) ---------- */
@@ -296,8 +296,8 @@ html.nl-loading #top .reveal {
 .nl-lab::before {
   content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
   background:
-    radial-gradient(circle at 50% 55%, #6b4dff26, transparent 55%),
-    radial-gradient(circle at 20% 15%, #ffe8781a, transparent 35%);
+    radial-gradient(circle at 50% 55%, color-mix(in srgb, var(--ns-violet-soft) 14.9%, transparent), transparent 55%),
+    radial-gradient(circle at 20% 15%, color-mix(in srgb, var(--ns-yellow-soft) 10.2%, transparent), transparent 35%);
 }
 .nl-lab-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; display: block; }
 .nl-lab > .absolute.bottom-6 { z-index: 2; }
@@ -312,7 +312,7 @@ html.nl-loading #top .reveal {
 }
 .nl-lab-hud__title {
   font: 600 clamp(1rem, 1.6vw, 1.25rem)/1.1 var(--app-font-sans, system-ui, sans-serif);
-  letter-spacing: -.03em; color: #f5f0e7;
+  letter-spacing: -.03em; color: var(--ns-paper);
 }
 .nl-lab-hud.is-swap .nl-lab-hud__step { animation: nlHudIn .7s var(--nl-ease); }
 @keyframes nlHudIn { from { opacity: 0; transform: translateY(10px); filter: blur(4px); } }
@@ -325,7 +325,7 @@ html.nl-loading #top .reveal {
 .nl-lab-readout {
   position: absolute; right: 28px; top: 40px; z-index: 2; pointer-events: none; text-align: right;
   font: 500 9px/1 var(--app-font-mono, ui-monospace, monospace); letter-spacing: .15em;
-  text-transform: uppercase; color: #7e768d; font-variant-numeric: tabular-nums;
+  text-transform: uppercase; color: var(--nb-color-text-subtle); font-variant-numeric: tabular-nums;
 }
 [data-testid^="row-process-"] { position: relative; transition: padding-left .5s var(--nl-ease); }
 [data-testid^="row-process-"]::before {
@@ -364,7 +364,7 @@ img[alt="Newsign Labs logo"] { object-fit: contain; border-radius: 0; }
   border: 1px solid #ffffff14; transform: translate(-50%, -50%) rotateX(70deg);
   animation: nlRingSpin 14s linear infinite; pointer-events: none;
 }
-.nl-glass-stage__ring--2 { width: 340px; height: 340px; border-color: #62b7ff1f; animation-duration: 22s; animation-direction: reverse; }
+.nl-glass-stage__ring--2 { width: 340px; height: 340px; border-color: color-mix(in srgb, var(--ns-cyan-soft) 12.2%, transparent); animation-duration: 22s; animation-direction: reverse; }
 @keyframes nlRingSpin { to { transform: translate(-50%, -50%) rotateX(70deg) rotateZ(360deg); } }
 .nl-glass-stage:not(.is-live) { display: none; }
 @media (min-width: 768px) {
@@ -443,7 +443,7 @@ img[alt="Newsign Labs logo"] { object-fit: contain; border-radius: 0; }
 /* ======================================================================
    Footer — plain white social icons
    ====================================================================== */
-.social-gradient-link svg, .social-gradient-link svg * { stroke: #f5f0e7 !important; }
+.social-gradient-link svg, .social-gradient-link svg * { stroke: var(--ns-paper) !important; }
 .social-gradient-link { opacity: .78; }
 .social-gradient-link:hover, .social-gradient-link:focus-visible { opacity: 1; filter: drop-shadow(0 0 10px #ffffff40) !important; }
 
@@ -451,24 +451,24 @@ img[alt="Newsign Labs logo"] { object-fit: contain; border-radius: 0; }
    Section 03 — process rows open their own detail popup
    ====================================================================== */
 .nl-row-clickable { cursor: pointer; outline: none; }
-.nl-row-clickable:focus-visible { box-shadow: 0 0 0 2px #ffe87880; border-radius: 6px; }
+.nl-row-clickable:focus-visible { box-shadow: 0 0 0 2px color-mix(in srgb, var(--ns-yellow-soft) 50.2%, transparent); border-radius: 6px; }
 .nl-row-hint {
   display: inline-flex; margin-top: 12px;
   font: 500 9px/1 var(--app-font-mono, ui-monospace, monospace); letter-spacing: .16em; text-transform: uppercase;
-  color: #7e768d; transition: color .3s, transform .4s var(--nl-ease);
+  color: var(--nb-color-text-subtle); transition: color .3s, transform .4s var(--nl-ease);
 }
 .nl-row-clickable:hover .nl-row-hint, .nl-row-active .nl-row-hint { color: var(--nl-yellow); transform: translateX(4px); }
 
 .nl-modal {
-  --accent: #ffe878;
+  --accent: var(--ns-yellow-soft);
   position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 16px;
-  background: #09070dcc; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  background: color-mix(in srgb, var(--ns-ink) 80%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
   opacity: 0; transition: opacity .35s ease;
 }
 .nl-modal.is-open { opacity: 1; }
 .nl-modal__panel {
   position: relative; width: 100%; max-width: 760px; max-height: calc(100dvh - 2rem); overflow: auto;
-  border: 1px solid #ffffff26; border-radius: 24px; background: #191522; padding: 40px;
+  border: 1px solid #ffffff26; border-radius: 24px; background: var(--ns-ink-2); padding: 40px;
   box-shadow: 0 40px 120px -30px #000, 0 0 0 1px #ffffff08 inset;
   transform: perspective(1200px) translateY(30px) rotateX(8deg) scale(.97);
   transition: transform .6s var(--nl-ease);
@@ -476,7 +476,7 @@ img[alt="Newsign Labs logo"] { object-fit: contain; border-radius: 0; }
 .nl-modal.is-open .nl-modal__panel { transform: none; }
 .nl-modal__close {
   position: absolute; right: 20px; top: 20px; z-index: 2; width: 34px; height: 34px; border-radius: 50%;
-  display: grid; place-items: center; border: 1px solid #ffffff26; color: #aaa1b1; background: #191522cc;
+  display: grid; place-items: center; border: 1px solid #ffffff26; color: var(--ns-mist); background: color-mix(in srgb, var(--ns-ink-2) 80%, transparent);
   transition: color .3s, border-color .3s, transform .4s var(--nl-ease);
 }
 .nl-modal__close:hover { color: var(--accent); border-color: var(--accent); transform: rotate(90deg); }
@@ -484,7 +484,7 @@ img[alt="Newsign Labs logo"] { object-fit: contain; border-radius: 0; }
   position: relative; height: 170px; border-radius: 18px; overflow: hidden;
   background:
     radial-gradient(circle at 70% 40%, color-mix(in srgb, var(--accent) 55%, transparent), transparent 35%),
-    linear-gradient(130deg, #2a2140, #15111e 65%);
+    linear-gradient(130deg, var(--ns-ink-3), var(--ns-ink-2) 65%);
   border: 1px solid #ffffff14;
 }
 .nl-modal__art::before {
@@ -508,17 +508,17 @@ img[alt="Newsign Labs logo"] { object-fit: contain; border-radius: 0; }
 .nl-modal__steps i.on { background: var(--accent); box-shadow: 0 0 12px var(--accent); }
 .nl-modal__eyebrow { margin-top: 28px; color: var(--accent) !important; }
 .nl-modal__title {
-  margin-top: 12px; color: #f7f3ea;
+  margin-top: 12px; color: var(--ns-paper);
   font: 600 clamp(2.2rem, 5vw, 4rem)/.92 var(--app-font-sans, system-ui, sans-serif); letter-spacing: -.065em;
 }
-.nl-modal__lead { margin-top: 18px; max-width: 560px; font-size: 15px; line-height: 1.75; color: #bdb5c8; }
+.nl-modal__lead { margin-top: 18px; max-width: 560px; font-size: 15px; line-height: 1.75; color: var(--nb-color-text-muted); }
 .nl-modal__cols {
   display: grid; gap: 28px; grid-template-columns: 1fr 1fr;
   margin-top: 28px; padding: 24px 0; border-block: 1px solid #ffffff1a;
 }
-.nl-modal__cols .eyebrow { color: #81798d; margin-bottom: 14px; }
+.nl-modal__cols .eyebrow { color: var(--nb-color-text-subtle); margin-bottom: 14px; }
 .nl-modal__cols ul { display: grid; gap: 10px; }
-.nl-modal__cols li { position: relative; padding-left: 20px; font-size: 14px; line-height: 1.5; color: #f1ecf4; }
+.nl-modal__cols li { position: relative; padding-left: 20px; font-size: 14px; line-height: 1.5; color: var(--ns-paper); }
 .nl-modal__cols li::before {
   content: ""; position: absolute; left: 0; top: .5em; width: 8px; height: 8px; border-radius: 2px;
   background: var(--accent); transform: rotate(45deg); box-shadow: 0 0 10px var(--accent);
@@ -526,11 +526,11 @@ img[alt="Newsign Labs logo"] { object-fit: contain; border-radius: 0; }
 .nl-modal__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: 28px; }
 .nl-modal__cta {
   display: inline-flex; align-items: center; gap: 10px; border-radius: 999px; padding: 14px 24px;
-  font: 500 10px/1 var(--app-font-mono, ui-monospace, monospace); letter-spacing: .13em; text-transform: uppercase; color: #100d15;
+  font: 500 10px/1 var(--app-font-mono, ui-monospace, monospace); letter-spacing: .13em; text-transform: uppercase; color: var(--ns-ink);
 }
 .nl-modal__next {
   font: 500 10px/1 var(--app-font-mono, ui-monospace, monospace); letter-spacing: .13em; text-transform: uppercase;
-  color: #a9a2b9; transition: color .3s;
+  color: var(--ns-mist); transition: color .3s;
 }
 .nl-modal__next:hover { color: var(--accent); }
 @media (max-width: 640px) {
@@ -544,9 +544,9 @@ img[alt="Newsign Labs logo"] { object-fit: contain; border-radius: 0; }
    ====================================================================== */
 .nl-h2 {
   font: 600 clamp(2.8rem, 6vw, 5.8rem)/.9 var(--app-font-sans, system-ui, sans-serif);
-  letter-spacing: -.065em; color: #f7f3ea;
+  letter-spacing: -.065em; color: var(--ns-paper);
 }
-.nl-copy { font-size: 14px; line-height: 1.7; color: #9d96a7; }
+.nl-copy { font-size: 14px; line-height: 1.7; color: var(--ns-mist); }
 .nl-reveal {
   opacity: 0; filter: blur(6px);
   transform: perspective(1000px) translateY(48px) rotateX(-14deg); transform-origin: 50% 0;
@@ -559,7 +559,7 @@ img[alt="Newsign Labs logo"] { object-fit: contain; border-radius: 0; }
   position: relative; overflow: hidden; border-radius: 20px;
   background: linear-gradient(145deg, #ffffff13, #ffffff05); border: 1px solid #ffffff1f;
 }
-.nl-card:hover { border-color: color-mix(in srgb, var(--accent, #ffe878) 50%, transparent); }
+.nl-card:hover { border-color: color-mix(in srgb, var(--accent, var(--ns-yellow-soft)) 50%, transparent); }
 
 /* 05 — engagement */
 .nl-engage-grid { display: grid; gap: 12px; }
@@ -573,7 +573,7 @@ img[alt="Newsign Labs logo"] { object-fit: contain; border-radius: 0; }
 .nl-engage:hover::before { transform: scale(1.3) translate(-10%, -10%); }
 .nl-engage.is-featured {
   background:
-    linear-gradient(#191422, #191422) padding-box,
+    linear-gradient(var(--ns-ink-2), var(--ns-ink-2)) padding-box,
     linear-gradient(135deg, var(--nl-yellow), var(--nl-orange) 35%, var(--nl-blue) 70%, var(--nl-purple)) border-box;
   border: 1px solid transparent;
 }
@@ -582,33 +582,33 @@ img[alt="Newsign Labs logo"] { object-fit: contain; border-radius: 0; }
   border-radius: 999px; padding: 6px 10px; border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
   font: 500 9px/1 var(--app-font-mono, ui-monospace, monospace); letter-spacing: .14em; text-transform: uppercase; color: var(--accent);
 }
-.nl-engage__time { font: 500 10px/1 var(--app-font-mono, ui-monospace, monospace); letter-spacing: .14em; text-transform: uppercase; color: #81798d; }
+.nl-engage__time { font: 500 10px/1 var(--app-font-mono, ui-monospace, monospace); letter-spacing: .14em; text-transform: uppercase; color: var(--nb-color-text-subtle); }
 .nl-engage__name {
-  margin-top: 48px; color: #f5f0e7;
+  margin-top: 48px; color: var(--ns-paper);
   font: 600 clamp(1.8rem, 2.6vw, 2.3rem)/1 var(--app-font-sans, system-ui, sans-serif); letter-spacing: -.05em;
 }
-.nl-engage__text { margin-top: 12px; font-size: 14px; line-height: 1.65; color: #9d96a7; }
+.nl-engage__text { margin-top: 12px; font-size: 14px; line-height: 1.65; color: var(--ns-mist); }
 .nl-engage__list { display: grid; gap: 10px; margin: 26px 0 30px; padding-top: 22px; border-top: 1px solid #ffffff14; }
-.nl-engage__list li { position: relative; padding-left: 22px; font-size: 13px; color: #d9d3e4; }
+.nl-engage__list li { position: relative; padding-left: 22px; font-size: 13px; color: var(--nb-color-text-muted); }
 .nl-engage__list li::before {
   content: ""; position: absolute; left: 0; top: .35em; width: 12px; height: 7px;
   border-left: 1.5px solid var(--accent); border-bottom: 1.5px solid var(--accent); transform: rotate(-45deg);
 }
 .nl-engage__cta {
   margin-top: auto; display: inline-flex; align-items: center; justify-content: space-between; gap: 10px;
-  border-radius: 999px; padding: 13px 18px; border: 1px solid #ffffff26; color: #f5f0e7;
+  border-radius: 999px; padding: 13px 18px; border: 1px solid #ffffff26; color: var(--ns-paper);
   font: 500 10px/1 var(--app-font-mono, ui-monospace, monospace); letter-spacing: .13em; text-transform: uppercase;
   transition: background .35s, color .35s, border-color .35s;
 }
-.nl-engage__cta:hover { background: var(--accent); border-color: var(--accent); color: #100d15; }
-.nl-engage.is-featured .nl-engage__cta { background: #ffe878; border-color: #ffe878; color: #100d15; }
+.nl-engage__cta:hover { background: var(--accent); border-color: var(--accent); color: var(--ns-ink); }
+.nl-engage.is-featured .nl-engage__cta { background: var(--ns-yellow-soft); border-color: var(--ns-yellow-soft); color: var(--ns-ink); }
 
 /* 06 — FAQ */
 .nl-faq-layout { display: grid; gap: 48px; }
 @media (min-width: 768px) { .nl-faq-layout { grid-template-columns: .8fr 1.2fr; gap: 80px; } }
 .nl-faq__cta {
   margin-top: 28px; font: 500 10px/1 var(--app-font-mono, ui-monospace, monospace); letter-spacing: .15em;
-  text-transform: uppercase; color: #ffe878;
+  text-transform: uppercase; color: var(--ns-yellow-soft);
 }
 .nl-faq__item { border-top: 1px solid #ffffff1a; }
 .nl-faq__item:last-child { border-bottom: 1px solid #ffffff1a; }
@@ -616,23 +616,23 @@ img[alt="Newsign Labs logo"] { object-fit: contain; border-radius: 0; }
   list-style: none; cursor: pointer; display: flex; align-items: center; gap: 22px; padding: 26px 0;
 }
 .nl-faq__item summary::-webkit-details-marker { display: none; }
-.nl-faq__num { font: 500 11px/1 var(--app-font-mono, ui-monospace, monospace); color: #ff964d; }
+.nl-faq__num { font: 500 11px/1 var(--app-font-mono, ui-monospace, monospace); color: var(--ns-orange-soft); }
 .nl-faq__q {
-  flex: 1; color: #f5f0e7; font: 600 clamp(1.15rem, 1.8vw, 1.5rem)/1.2 var(--app-font-sans, system-ui, sans-serif);
+  flex: 1; color: var(--ns-paper); font: 600 clamp(1.15rem, 1.8vw, 1.5rem)/1.2 var(--app-font-sans, system-ui, sans-serif);
   letter-spacing: -.035em; transition: color .3s;
 }
-.nl-faq__item summary:hover .nl-faq__q { color: #ffe878; }
+.nl-faq__item summary:hover .nl-faq__q { color: var(--ns-yellow-soft); }
 .nl-faq__icon { position: relative; width: 30px; height: 30px; flex: none; border-radius: 50%; border: 1px solid #ffffff26; transition: transform .5s var(--nl-ease), border-color .3s, background .3s; }
 .nl-faq__icon::before, .nl-faq__icon::after {
-  content: ""; position: absolute; left: 50%; top: 50%; width: 11px; height: 1.5px; background: #f5f0e7;
+  content: ""; position: absolute; left: 50%; top: 50%; width: 11px; height: 1.5px; background: var(--ns-paper);
   transform: translate(-50%, -50%); transition: transform .5s var(--nl-ease);
 }
 .nl-faq__icon::after { transform: translate(-50%, -50%) rotate(90deg); }
-.nl-faq__item[open] .nl-faq__icon { transform: rotate(180deg); background: #ffe878; border-color: #ffe878; }
-.nl-faq__item[open] .nl-faq__icon::before, .nl-faq__item[open] .nl-faq__icon::after { background: #100d15; }
+.nl-faq__item[open] .nl-faq__icon { transform: rotate(180deg); background: var(--ns-yellow-soft); border-color: var(--ns-yellow-soft); }
+.nl-faq__item[open] .nl-faq__icon::before, .nl-faq__item[open] .nl-faq__icon::after { background: var(--ns-ink); }
 .nl-faq__item[open] .nl-faq__icon::after { transform: translate(-50%, -50%) rotate(0deg); }
 .nl-faq__a { padding: 0 52px 28px 42px; }
-.nl-faq__a p { font-size: 14px; line-height: 1.75; color: #9d96a7; max-width: 560px; }
+.nl-faq__a p { font-size: 14px; line-height: 1.75; color: var(--ns-mist); max-width: 560px; }
 .nl-faq__item[open] .nl-faq__a { animation: nlFaqIn .5s var(--nl-ease); }
 @keyframes nlFaqIn { from { opacity: 0; transform: translateY(-8px); } }
 @media (max-width: 640px) { .nl-faq__a { padding: 0 0 24px 33px; } .nl-faq__item summary { gap: 14px; } }
@@ -643,12 +643,12 @@ img[alt="Newsign Labs logo"] { object-fit: contain; border-radius: 0; }
 }
 
 /* eyebrow colours for the injected sections (classes, not inline styles: the CSP blocks those) */
-.nl-eyebrow--yellow { color: #ffe878; }
-.nl-eyebrow--orange { color: #ff964d; }
+.nl-eyebrow--yellow { color: var(--ns-yellow-soft); }
+.nl-eyebrow--orange { color: var(--ns-orange-soft); }
 
 /* plain copy for crawlers without JavaScript (written into #root on Production; React replaces it) */
-.nl-static { max-width: 760px; margin: 0 auto; padding: 120px 20px 80px; color: #f5f0e7; font-family: var(--app-font-sans, "Manrope", system-ui, sans-serif); line-height: 1.6; }
+.nl-static { max-width: 760px; margin: 0 auto; padding: 120px 20px 80px; color: var(--ns-paper); font-family: var(--ns-font-body); line-height: 1.6; }
 .nl-static h1 { font-size: clamp(2.2rem, 6vw, 4rem); line-height: 1.05; letter-spacing: -.03em; margin: 0 0 1rem; }
 .nl-static h2 { font-size: 1.6rem; margin: 3rem 0 .75rem; }
 .nl-static h3 { font-size: 1.1rem; margin: 1.5rem 0 .25rem; }
-.nl-static p { color: #bdb5c8; margin: 0 0 .75rem; }
+.nl-static p { color: var(--nb-color-text-muted); margin: 0 0 .75rem; }

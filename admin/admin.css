@@ -14,8 +14,9 @@
   --purple: #c68cff;
   --green: #65d8a6;
   --red: #ff7a7a;
-  --sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono: "DM Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --sans: var(--ns-font-body);
+  --display: var(--ns-font-display);
+  --mono: var(--ns-font-mono);
   --bar-h: 64px;
   color-scheme: dark;
 }
@@ -316,3 +317,6 @@ body.is-journal .layout { grid-template-columns: 230px minmax(0, 1fr); }
   .journal__head { flex-direction: column; }
   .grid4 { grid-template-columns: 1fr; }
 }
+
+/* design system: Space Grotesk for headings */
+.group__title, .gate__card h1, .dlg h2, .bar__brand b { font-family: var(--display); letter-spacing: -0.02em; }

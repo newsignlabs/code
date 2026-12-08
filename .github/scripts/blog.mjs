@@ -58,11 +58,10 @@ function page({ dir, title, description, canonical, type = 'website', extraMeta 
     <meta name="twitter:description" content="${esc(description)}" />${extraMeta}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <!-- display=optional: article text never reflows when the web font arrives (no layout shift) -->
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=optional" rel="stylesheet">
+    <link rel="preload" href="/assets/fonts/inter/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/space-grotesk/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/assets/pages.css" />
+    <link rel="stylesheet" href="/assets/brand.css">
     <link rel="stylesheet" href="/assets/chat-buttons.css" />
     <script type="application/ld+json">${json(jsonLd)}</script>
   </head>

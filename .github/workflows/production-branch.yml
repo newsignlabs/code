@@ -48,6 +48,15 @@ jobs:
             echo "::error::A public file still references /admin/"; exit 1
           fi
 
+      # One render-blocking stylesheet fewer on the homepage (measurable on phones): its
+      # design-system skin (fonts, tokens, brand.css rules) rides at the end of motion.css,
+      # which only the homepage loads. Other pages keep loading assets/brand.css.
+      - name: Bundle the design-system skin into the homepage stylesheet
+        run: |
+          cat assets/brand.css >> assets/motion.css
+          sed -i '\#<link rel="stylesheet" href="/assets/brand.css">#d' index.html
+          if grep -q 'assets/brand.css' index.html; then echo "::error::brand.css link still in index.html"; exit 1; fi
+
       - name: Stamp file addresses with this commit (so browsers fetch new copy, not a cached one)
         run: |
           v="${GITHUB_SHA::7}"
