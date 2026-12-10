@@ -360,3 +360,8 @@ footer.mx-auto, footer.mx-auto p, .nl-post__foot { color: var(--nb-color-text-mu
 @media (prefers-reduced-motion: reduce) {
   .gradient-ink, .nl-404__digit { animation: none; }
 }
+
+/* Project form → Planner status line (assets/project-intake.js) */
+.nl-intake-msg { margin: 0.75rem 0 0; font-size: 0.875rem; line-height: 1.4; color: var(--nb-color-text-muted); }
+.nl-intake-msg.is-error { color: var(--nb-color-danger); }
+.nl-intake-trap { display: none !important; }

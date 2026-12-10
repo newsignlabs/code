@@ -22,6 +22,12 @@ default-src 'self'; script-src 'sha256-gR8GGMcb/fy7lpXKMFEZdn8OIVbyPI/3rcATZXhMJ
 - **Styles:** files from this site and Google Fonts only. Inline `style="…"` attributes are
   refused, so code sets styles through `el.style` instead.
 - `object-src 'none'`, `base-uri 'none'`, `form-action 'self'`, `frame-src 'none'`.
+- **Project briefs → Planner:** `assets/project-intake.js` posts the "Start a project" form as JSON
+  (no cookies) to the address in the `intake.endpoint` content field. To switch it on, add the
+  Planner origin (only the origin, e.g. `https://planner.example`) to `connect-src` in
+  `index.html`'s meta tag and set `intake.endpoint` in `/admin`. The loader hash does not change,
+  and the Cloudflare Worker copies the meta into the header. Planner accepts only the origins in
+  its `PL_INTAKE_ORIGINS` and rate-limits per IP and email.
 
 **Adding a script to a page:** add its path to that page's `data-load` list (`m:` = ES module,
 `p:` = modulepreload). Do not add `<script>` tags. **Changing the loader:** run

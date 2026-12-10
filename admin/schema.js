@@ -2432,6 +2432,67 @@ window.NL_SCHEMA = [
      32
     ],
     "type": "text"
+   },
+   {
+    "key": "form.sending",
+    "label": "Sending message",
+    "el": "small",
+    "tag": "p · status",
+    "default": "Sending your brief…",
+    "note": "Shown under the button while the brief is being sent to Planner.",
+    "range": [
+     3,
+     60
+    ],
+    "type": "text"
+   },
+   {
+    "key": "form.error",
+    "label": "Error: could not send",
+    "el": "small",
+    "tag": "p · alert",
+    "default": "We couldn't send your brief just now. Please try again in a moment, or reach us on WhatsApp.",
+    "note": "Shown when Planner can't be reached. Offer another way to reach you.",
+    "range": [
+     20,
+     200
+    ],
+    "type": "text"
+   },
+   {
+    "key": "form.errorInvalid",
+    "label": "Error: check the fields",
+    "el": "small",
+    "tag": "p · alert",
+    "default": "Please check your name, email and project type, then send again.",
+    "note": "Shown when Planner rejects a field.",
+    "range": [
+     20,
+     200
+    ],
+    "type": "text"
+   },
+   {
+    "key": "form.errorLimit",
+    "label": "Error: too many briefs",
+    "el": "small",
+    "tag": "p · alert",
+    "default": "You have sent a few briefs already. Please try again later, or reach us on WhatsApp.",
+    "note": "Shown after several briefs from the same address in a short time.",
+    "range": [
+     20,
+     200
+    ],
+    "type": "text"
+   },
+   {
+    "key": "intake.endpoint",
+    "label": "Planner brief address",
+    "el": "admin",
+    "tag": "admin only",
+    "default": "",
+    "note": "Not shown on the site. Planner's address for project briefs: <Planner URL>/api/public/v1/briefs. Leave blank to keep the form offline. The Planner origin must also be in connect-src of the Content-Security-Policy in index.html.",
+    "type": "text"
    }
   ]
  },
