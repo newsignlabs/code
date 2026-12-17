@@ -57,7 +57,14 @@ const lines = (s) => (s || '').split('\n').map((x) => x.trim()).filter(Boolean);
 const each = (c, prefix, field) => { const out = []; for (let i = 0; c[`${prefix}.${i}.${field}`]; i++) out.push(i); return out; };
 const h1 = (c) => [c['hero.h1.line1'], c['hero.h1.highlight'], c['hero.h1.line3']].join(' ').replace(/\s+/g, ' ').trim();
 const h2 = (c, p) => `${c[`${p}.h2a`]} ${c[`${p}.h2b`]}`.replace(/\s+/g, ' ').trim();
-const plainTitle = (s) => s.replace(/\s*\/\s*/, ': ').replace(/\b([A-Z]{2,})\b/g, (w) => w[0] + w.slice(1).toLowerCase());
+// "NAME / TAGLINE" in caps -> "Name: Tagline". Acronyms stay in caps; small joining words go lower case.
+const ACRONYMS = new Set(['ASRS', 'AI', 'UI', 'UX', 'API', 'SEO', 'CMS', 'IOT']);
+const SMALL = new Set(['AND', 'OR', 'OF', 'THE', 'A', 'AN', 'IN', 'ON', 'TO', 'FOR', 'AT', 'BY']);
+const plainTitle = (s) => s.replace(/\s*\/\s*/, ': ').replace(/\b([A-Z]+)\b/g, (w, _, i, all) => {
+  if (ACRONYMS.has(w)) return w;
+  if (SMALL.has(w) && i > 0 && !/:\s*$/.test(all.slice(0, i))) return w.toLowerCase();
+  return w.length < 2 ? w : w[0] + w.slice(1).toLowerCase();
+});
 
 export function buildLlmsTxt(c, posts = []) {
   const out = ['# Newsign Labs', '', `> ${c['llms.summary']}`, '', c['llms.about'], ''];

@@ -872,7 +872,7 @@ window.NL_SCHEMA = [
     "label": "Project 3: name",
     "el": "h3",
     "tag": "H3",
-    "default": "BIZMSGS / TWO CHANNELS, ONE INBOX",
+    "default": "ASRS / PHONES, RACKED AND RETURNED",
     "note": "Sub-heading for one item inside a section. Short and specific: name the thing, not a slogan. A relevant keyword here helps search engines match the item to queries. Shown as H3 on the tile and H2 in the case-study popup. Format: NAME / TAGLINE.",
     "range": [
      2,
@@ -885,7 +885,7 @@ window.NL_SCHEMA = [
     "label": "Project 3: category",
     "el": "eyebrow",
     "tag": "p · label",
-    "default": "Business messaging · Multi-channel",
+    "default": "Robotics · Smart storage",
     "note": "Small label above a heading. It is a paragraph, not a heading, so it carries little SEO weight. Keep it short and scannable (under ~40 characters); the number keeps the section order clear.",
     "range": [
      3,
@@ -898,7 +898,7 @@ window.NL_SCHEMA = [
     "label": "Project 3: summary",
     "el": "p",
     "tag": "p",
-    "default": "One workspace for businesses to message customers on the two chat apps they already use. Team members sign in with a one-time code delivered on the app they choose: no passwords, no SMS bills.",
+    "default": "A robotic storage tower that takes a phone at the door, files it in a tray inside a rack and returns it on demand. Staff sign in with a badge or PIN, visitors with a printed one-time ticket, so collection never needs the stored phone.",
     "note": "Body copy that search engines index as page content. Write for people first: use the keyword and related terms naturally, never stuffed. One to three sentences reads best on a phone.",
     "range": [
      40,
@@ -911,7 +911,7 @@ window.NL_SCHEMA = [
     "label": "Project 3: scope",
     "el": "small",
     "tag": "span",
-    "default": "Channel integrations / One-time-code sign-in / Templates & consent / Shared inbox",
+    "default": "Robotics & mechanical design / Embedded motion control / Kiosk sign-in & tickets / Interactive 3D simulation",
     "note": "Small supporting text. Minimal SEO weight; keep it brief. Separate items with \" / \".",
     "range": [
      10,
@@ -924,7 +924,7 @@ window.NL_SCHEMA = [
     "label": "Project 3: outcome",
     "el": "p",
     "tag": "p",
-    "default": "Templates, bulk sends, a shared reply inbox and delivery tracking across both channels, with per-channel customer consent built in.",
+    "default": "A tray reaches the port in under 25 seconds, and a twin-robot tower serves two people at once, with every pick and place checked in 3D for zero clashes.",
     "note": "Body copy that search engines index as page content. Write for people first: use the keyword and related terms naturally, never stuffed. One to three sentences reads best on a phone.",
     "range": [
      40,
